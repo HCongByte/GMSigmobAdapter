@@ -1,24 +1,30 @@
-// swift-tools-version: 6.2
-// The swift-tools-version declares the minimum version of Swift required to build this package.
+// swift-tools-version:5.9
 
 import PackageDescription
 
+let mainURL = "https://sf3-fe-tos.pglstatp-toutiao.com/obj/csj-sdk-static/Debug"
+
 let package = Package(
     name: "GMSigmobAdapter",
+    platforms: [.iOS("12.0")],
     products: [
-        // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
             name: "GMSigmobAdapter",
             targets: ["GMSigmobAdapter"]
-        ),
+        )
+    ],
+    dependencies: [
+        .package(url: "git@github.com:HCongByte/Ads-CN.git", from: "7.9.10")
     ],
     targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
-        .binaryTarget(name: "GMSigmobAdapter", url: "https://sf3-fe-tos.pglstatp-toutiao.com/obj/csj-sdk-static/Public/CSJMSigmobAdapter/5.1.4.0/CSJMSigmobAdapter.zip", checksum: "f157ee41f7e931791d63d532946cdd326a62bae563e37f6709d4841b0bf5f6cf"),
+        .binaryTarget(
+            name: "GMSigmobAdapter",
+            url: "\(mainURL)/CSJMSigmobAdapter/5.1.4.0/CSJMSigmobAdapter.zip",
+            checksum: "54b1d329d601995bac2f00fb1190b31265338868b45b6cf2d8b5ea58a49b74cd"
+        ),
         .testTarget(
             name: "GMSigmobAdapterTests",
             dependencies: ["GMSigmobAdapter"]
-        ),
+        )
     ]
 )
